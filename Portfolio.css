@@ -1,0 +1,84 @@
+
+/* La page : fond bleu sombre, dessin centré */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f8f8f0;
+  }
+
+  main {
+    height: 100%;
+  }
+
+  .chat {
+    display: flex;
+  }
+
+  header {
+    background-color: #fff;
+  }
+
+  nav {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  /* Le dessin prend la largeur de l'écran */
+  svg { width: min(92vw, 300px); }
+
+  /* Tous les traits : blancs, sans remplissage */
+  .trait, .grand-o {
+    fill: none;
+    stroke: #000;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Chaque trait est caché, puis se trace (--d = départ, --t = durée) */
+  .trait {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    animation: tracer var(--t) var(--d) ease-in-out forwards;
+  }
+
+  /* Le grand O : un petit rond qui devient un ovale */
+  .grand-o {
+    opacity: 0;
+    animation:
+      apparaitre .01s 1.2s forwards,
+      grandir .6s 1.2s ease-in-out forwards;
+  }
+
+  /* La sphère : le groupe la déplace de côté, le cercle de haut en bas */
+  .sphere-x { animation: cote 1.2s linear forwards; }
+  .sphere   { animation: chute 1.2s forwards, disparaitre .01s 1.2s forwards; }
+
+  @keyframes cote {
+    0%   { transform: translateX(320px); }
+    46%  { transform: translateX(-98px); }
+    100% { transform: translateX(0); }
+  }
+  /* Chute (accélère), rebond (ralentit), atterrissage (accélère) */
+  @keyframes chute {
+    0%   { transform: translateY(-220px); animation-timing-function: cubic-bezier(.5,0,1,1); }
+    46%  { transform: translateY(159px);  animation-timing-function: cubic-bezier(0,0,.5,1); }
+    75%  { transform: translateY(-70px);  animation-timing-function: cubic-bezier(.5,0,1,1); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes disparaitre { to { opacity: 0; } }
+
+  /* Les mouvements */
+  @keyframes tracer     { from { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+  @keyframes apparaitre { to { opacity: 1; } }
+  @keyframes grandir    { to { x: 193px; y: 106px; width: 70px; height: 313px; } }
+
+  /* Si l'utilisateur limite les animations : résultat final direct */
+  @media (prefers-reduced-motion: reduce) {
+    .trait   { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .sphere  { display: none; }
+    .grand-o { animation: none; opacity: 1; x: 193px; y: 106px; width: 70px; height: 313px; }
+  }
