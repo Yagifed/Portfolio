@@ -18,21 +18,33 @@
   }
 
   header {
-    padding: 10px 40px;
+    padding: 10px;
     background-color: #fff;
     display: flex;
     align-items: center;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  }
+
+  nav li {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 10px;
     
   }
 
-  nav {
+  nav ul {
     display: flex;
-    gap: 20px;
+    gap: 40px;
   }
 
   nav a {
-    color: #000000;
+    display: block;
+    color: rgba(0, 0, 0, 0.8);
+  }
+
+  nav a:hover {
+    color: rgba(0, 2, 0, 1);
   }
 
   /* Le dessin prend la largeur de l'écran */
