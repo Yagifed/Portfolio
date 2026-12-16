@@ -30,7 +30,7 @@
 
   header {
     width: 100vw;
-    padding: 10px;
+    padding: 10px 0px;
     background-color: var(--couleur-fond);
     display: flex;
     align-items: center;
@@ -51,7 +51,7 @@
   }
 
   #menu {
-    opacity: 0;
+    display: none;
   }
 
   nav a {
@@ -126,6 +126,16 @@
     .grand-o { animation: none; opacity: 1; x: 193px; y: 106px; width: 70px; height: 313px; }
   }
 
-  @media (max-width(700px)) {
-    
+  @media ( width <= 700px) {
+
+    #menu {
+      display: block;
+      padding: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav li{
+      display: none;
+    }
   }
